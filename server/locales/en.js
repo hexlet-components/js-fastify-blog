@@ -43,6 +43,24 @@ export default {
           placeholder: "Enter article content",
         },
       },
+      comment: {
+        author: {
+          label: "Name",
+        },
+        content: {
+          label: "Comment",
+          placeholder: "Enter your comment",
+        },
+        create: {
+          success: "Comment was added",
+          error: "Failed to add comment",
+        },
+        delete: {
+          success: "Comment was deleted",
+          error: "Failed to delete comment",
+          confirmation: "Delete this comment?",
+        },
+      },
       articles: {
         index: {
           header: "Articles",
@@ -60,6 +78,11 @@ export default {
         new: {
           header: "New article",
           submit: "Create",
+        },
+        comments: {
+          header: "Comments",
+          empty: "No comments yet.",
+          submit: "Add comment",
         },
       },
 

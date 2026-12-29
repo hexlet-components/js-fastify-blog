@@ -1,2 +1,49 @@
 <% layout("../layouts/application", { header: it.article.title }) %>
 <%~ include("../mixins/article", { content: it.article.content }) %>
+
+<section id="comments" class="mt-10 border-t border-gray-200 pt-6">
+  <h2 class="mb-4 text-2xl font-bold"><%= it.t('views.articles.comments.header') %> (<%= it.comments.length %>)</h2>
+  <% if (it.comments.length === 0) { %>
+  <p class="mb-6 text-gray-600"><%= it.t('views.articles.comments.empty') %></p>
+  <% } else { %>
+  <div class="mb-6 space-y-4">
+    <% it.comments.forEach((comment) => { %>
+    <article id="comment-<%= comment.id %>" class="rounded border border-gray-200 p-4">
+      <div class="mb-2 flex items-center justify-between gap-4">
+        <div>
+          <span class="font-semibold"><%= comment.author %></span>
+          <span class="text-sm text-gray-500"><%= it.formatDate(comment.createdAt) %></span>
+        </div>
+        <%~ include("../mixins/buttonTo", {
+          action: it.route('comment', { articleId: it.article.id, id: comment.id }),
+          method: 'delete',
+          value: it.t('layouts.actions.delete'),
+          class: 'cursor-pointer text-sm text-red-600',
+          onclick: `return confirm('${it.t('views.comment.delete.confirmation')}')`,
+        }) %>
+      </div>
+      <%~ include("../mixins/article", { content: comment.content }) %>
+    </article>
+    <% }) %>
+  </div>
+  <% } %>
+
+  <form action="<%= it.route('articleComments', { articleId: it.article.id }) %>" method="post">
+    <%~ include("../mixins/input", {
+      entity: it.comment,
+      propertyName: 'author',
+      errors: it.errors,
+      type: 'text',
+      labelKey: 'views.comment.author.label',
+    }) %>
+    <%~ include("../mixins/textarea", {
+      entity: it.comment,
+      propertyName: 'content',
+      errors: it.errors,
+      placeholder: it.t('views.comment.content.placeholder'),
+      rows: 4,
+      labelKey: 'views.comment.content.label',
+    }) %>
+    <%~ include("../mixins/submit", { value: it.t('views.articles.comments.submit') }) %>
+  </form>
+</section>

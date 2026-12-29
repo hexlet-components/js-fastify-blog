@@ -46,6 +46,24 @@ export default {
           placeholder: "Введите содержимое статьи",
         },
       },
+      comment: {
+        author: {
+          label: "Имя",
+        },
+        content: {
+          label: "Комментарий",
+          placeholder: "Введите комментарий",
+        },
+        create: {
+          success: "Комментарий добавлен",
+          error: "Не удалось добавить комментарий",
+        },
+        delete: {
+          success: "Комментарий удалён",
+          error: "Не удалось удалить комментарий",
+          confirmation: "Удалить комментарий?",
+        },
+      },
       articles: {
         index: {
           header: "Статьи",
@@ -63,6 +81,11 @@ export default {
         new: {
           header: "Новая статья",
           submit: "Создать",
+        },
+        comments: {
+          header: "Комментарии",
+          empty: "Комментариев пока нет.",
+          submit: "Добавить комментарий",
         },
       },
       welcome: {
