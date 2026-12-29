@@ -1,0 +1,24 @@
+// Окружение для GitHub Codespaces и Dev Containers, основа из `mise generate devcontainer`.
+// Версии node и pnpm берутся из mise.toml.
+{
+  "name": "JS Fastify Blog",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers-extra/features/mise:1": {}
+  },
+  "containerEnv": {
+    "MISE_TRUSTED_CONFIG_PATHS": "${containerWorkspaceFolder}"
+  },
+  "remoteEnv": {
+    "PATH": "/home/vscode/.local/share/mise/shims:${containerEnv:PATH}"
+  },
+  "postCreateCommand": "mise install && make setup",
+  "waitFor": "postCreateCommand",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Приложение",
+      "onAutoForward": "notify"
+    }
+  }
+}

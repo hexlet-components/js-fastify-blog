@@ -21,6 +21,12 @@
 
 Служит примером приложения, которое больше одного файла с маршрутами, и используется курсами про докер, Vagrant и деплой как то, что нужно упаковать и развернуть. База одна, PostgreSQL: локально её роль играет PGlite, тот же postgres, собранный в WebAssembly и живущий внутри процесса, а на деплое указывается настоящий сервер.
 
+## Запуск в браузере
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/hexlet-components/js-fastify-blog?quickstart=1)
+
+Кнопка открывает проект в редакторе GitHub Codespaces. Node.js, pnpm и зависимости ставятся сами при создании, это занимает несколько минут. Когда установка закончится, выполните в терминале `make test` или `make dev`.
+
 ## Requirement
 
 - NodeJS v26
