@@ -3,3 +3,5 @@
 # установка, а запуск: на нём стоит сборка ассетов.
 allowBuilds:
   esbuild: true
+minimumReleaseAgeExclude:
+  - qs@6.16.0
