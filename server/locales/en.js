@@ -67,6 +67,11 @@ export default {
       comments: {
         header: "Comments",
         empty: "No comments yet",
+        sort: {
+          label: "Sort",
+          newest: "Newest first",
+          oldest: "Oldest first",
+        },
         form: {
           submit: "Post comment",
         },

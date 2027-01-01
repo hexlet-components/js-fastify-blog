@@ -3,16 +3,17 @@
 import { eq } from "drizzle-orm";
 import i18next from "i18next";
 import { comments } from "../../db/schema/index.js";
-import { renderArticlePage } from "../lib/articlePage.js";
+import { articleUrl, renderArticlePage } from "../lib/articlePage.js";
 import { findArticle } from "../lib/articles.js";
 import { ensureCommentAuthor } from "../lib/commentAuthor.js";
-import { findOwnComment } from "../lib/comments.js";
+import { findOwnComment, normalizeSort } from "../lib/comments.js";
 import { validateComment, validateCommentEdit } from "../validators/comment.js";
 
 export default (app) => {
   app
     .post("/articles/:id/comments", { name: "articleComments" }, async (req, reply) => {
       const article = await findArticle(app, req.params.id);
+      const sort = normalizeSort(req.query.sort);
 
       if (!article) {
         return reply.notFound();
@@ -27,6 +28,7 @@ export default (app) => {
           comment: req.body?.data ?? {},
           errors,
           statusCode: 422,
+          sort,
         });
       }
 
@@ -40,7 +42,7 @@ export default (app) => {
       });
 
       req.flash("info", i18next.t("views.comment.create.success"));
-      reply.redirect(app.reverse("article", { id: article.id }));
+      reply.redirect(articleUrl(app, article.id, sort));
       return reply;
     })
     .get(
@@ -59,7 +61,14 @@ export default (app) => {
           return reply.notFound();
         }
 
-        reply.render("comments/edit", { article, comment });
+        const sort = normalizeSort(req.query.sort);
+
+        reply.render("comments/edit", {
+          article,
+          comment,
+          sort,
+          sortQuery: sort === "oldest" ? "?sort=oldest" : "",
+        });
         return reply;
       },
     )
@@ -68,6 +77,7 @@ export default (app) => {
       { name: "updateArticleComment" },
       async (req, reply) => {
         const article = await findArticle(app, req.params.id);
+        const sort = normalizeSort(req.query.sort);
 
         if (!article) {
           return reply.notFound();
@@ -88,6 +98,8 @@ export default (app) => {
             article,
             comment: { ...comment, ...req.body?.data },
             errors,
+            sort,
+            sortQuery: sort === "oldest" ? "?sort=oldest" : "",
           });
           return reply;
         }
@@ -98,7 +110,7 @@ export default (app) => {
           .where(eq(comments.id, comment.id));
 
         req.flash("info", i18next.t("views.comment.edit.success"));
-        reply.redirect(app.reverse("article", { id: article.id }));
+        reply.redirect(articleUrl(app, article.id, sort));
         return reply;
       },
     )
@@ -107,6 +119,7 @@ export default (app) => {
       { name: "deleteArticleComment" },
       async (req, reply) => {
         const article = await findArticle(app, req.params.id);
+        const sort = normalizeSort(req.query.sort);
 
         if (!article) {
           return reply.notFound();
@@ -126,7 +139,7 @@ export default (app) => {
           req.flash("error", i18next.t("views.comment.delete.error"));
         }
 
-        reply.redirect(app.reverse("article", { id: article.id }));
+        reply.redirect(articleUrl(app, article.id, sort));
         return reply;
       },
     );

@@ -119,6 +119,36 @@ describe("comments", () => {
     expect(page.body).not.toContain(rows[0].authorToken);
   });
 
+  test("sorts comments oldest first with sort=oldest", async () => {
+    const article = await createArticle("Comments oldest sorting");
+
+    await postComment(article.id, { authorName: "Alice", content: "Older comment" });
+    await postComment(article.id, { authorName: "Bob", content: "Newer comment" });
+
+    const oldestPage = await app.inject({
+      method: "GET",
+      url: `/articles/${article.id}?sort=oldest`,
+    });
+
+    expect(oldestPage.statusCode).toBe(200);
+    expect(oldestPage.body).toContain("Oldest first");
+    expect(oldestPage.body).toContain(`/articles/${article.id}/comments?sort=oldest`);
+    expect(oldestPage.body.indexOf("Older comment")).toBeGreaterThan(-1);
+    expect(oldestPage.body.indexOf("Older comment")).toBeLessThan(
+      oldestPage.body.indexOf("Newer comment"),
+    );
+
+    const fallbackPage = await app.inject({
+      method: "GET",
+      url: `/articles/${article.id}?sort=unknown`,
+    });
+
+    expect(fallbackPage.body).toContain("Newest first");
+    expect(fallbackPage.body.indexOf("Newer comment")).toBeLessThan(
+      fallbackPage.body.indexOf("Older comment"),
+    );
+  });
+
   test("rejects an empty comment and keeps the entered text", async () => {
     const article = await createArticle("Comment validation");
 

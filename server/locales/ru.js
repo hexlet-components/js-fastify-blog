@@ -70,6 +70,11 @@ export default {
       comments: {
         header: "Комментарии",
         empty: "Комментариев пока нет",
+        sort: {
+          label: "Сортировка",
+          newest: "Новые сверху",
+          oldest: "Старые сверху",
+        },
         form: {
           submit: "Отправить",
         },

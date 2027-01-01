@@ -5,6 +5,7 @@ import i18next from "i18next";
 import { articles } from "../../db/schema/index.js";
 import { renderArticlePage } from "../lib/articlePage.js";
 import { findArticle } from "../lib/articles.js";
+import { normalizeSort } from "../lib/comments.js";
 import { validateArticle } from "../validators/article.js";
 
 export default (app) => {
@@ -75,7 +76,10 @@ export default (app) => {
         return reply.notFound();
       }
 
-      return renderArticlePage(app, req, reply, { article });
+      return renderArticlePage(app, req, reply, {
+        article,
+        sort: normalizeSort(req.query.sort),
+      });
     })
     .get("/articles/:id/edit", { name: "editArticle" }, async (req, reply) => {
       const article = await findArticle(app, req.params.id);

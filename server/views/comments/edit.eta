@@ -1,5 +1,5 @@
 <% layout("../layouts/application", { header: it.t('views.comments.edit.header') }) %>
-<form class="mb-6" action="<%= it.route('updateArticleComment', { id: it.article.id, commentId: it.comment.id }) %>" method="post">
+<form class="mb-6" action="<%= it.route('updateArticleComment', { id: it.article.id, commentId: it.comment.id }) %><%= it.sortQuery %>" method="post">
   <%~ include("../mixins/textarea", {
     entity: it.comment,
     propertyName: 'content',

@@ -1,17 +1,25 @@
 // @ts-check
 
-import { and, desc, eq } from "drizzle-orm";
+import { and, asc, desc, eq } from "drizzle-orm";
 import { comments } from "../../db/schema/index.js";
 import { canManageComment } from "./commentAuthor.js";
 
-// Новые комментарии сверху. id вторым ключом, чтобы порядок не зависел от
+export const normalizeSort = (value) => (value === "oldest" ? "oldest" : "newest");
+
+// По умолчанию новые сверху. id вторым ключом, чтобы порядок не зависел от
 // совпадения createdAt у комментариев, добавленных в одну миллисекунду.
-export const listComments = (app, articleId) =>
-  app.db
+export const listComments = (app, articleId, sort = "newest") => {
+  const order =
+    normalizeSort(sort) === "oldest"
+      ? [asc(comments.createdAt), asc(comments.id)]
+      : [desc(comments.createdAt), desc(comments.id)];
+
+  return app.db
     .select()
     .from(comments)
     .where(eq(comments.articleId, Number(articleId)))
-    .orderBy(desc(comments.createdAt), desc(comments.id));
+    .orderBy(...order);
+};
 
 export const findComment = async (app, articleId, commentId) => {
   const [comment] = await app.db
