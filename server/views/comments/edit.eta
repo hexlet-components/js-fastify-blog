@@ -1,0 +1,13 @@
+<% layout("../layouts/application", { header: it.t('views.comments.edit.header') }) %>
+<form class="mb-6" action="<%= it.route('updateArticleComment', { id: it.article.id, commentId: it.comment.id }) %>" method="post">
+  <%~ include("../mixins/textarea", {
+    entity: it.comment,
+    propertyName: 'content',
+    label: it.t('views.comment.content.label'),
+    errors: it.errors,
+    placeholder: it.t('views.comment.content.placeholder'),
+    rows: 10,
+  }) %>
+  <input name="_method" type="hidden" value="patch">
+  <%~ include("../mixins/submit", { value: it.t('views.comments.edit.submit') }) %>
+</form>

@@ -85,6 +85,9 @@ const registerPlugins = async (app) => {
     secret: "4fe91796c30bd989d95b62dc46c7c3ba0b6aa2df2187400586a4121c54c53b85",
     cookie: {
       path: "/",
+      // Права на свои комментарии живут в этой же сессии: без maxAge они
+      // пропадали бы при закрытии браузера.
+      maxAge: 60 * 60 * 24 * 30,
     },
   });
   await app.register(fastifyFlash);
