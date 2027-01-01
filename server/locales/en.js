@@ -43,6 +43,44 @@ export default {
           placeholder: "Enter article content",
         },
       },
+      comment: {
+        create: {
+          success: "Comment added",
+          error: "Failed to add comment",
+        },
+        edit: {
+          success: "Comment updated",
+          error: "Failed to update comment",
+        },
+        delete: {
+          success: "Comment deleted",
+          error: "Failed to delete comment",
+        },
+        authorName: {
+          label: "Name",
+        },
+        content: {
+          label: "Comment",
+          placeholder: "Write a comment",
+        },
+      },
+      comments: {
+        header: "Comments",
+        empty: "No comments yet",
+        sort: {
+          label: "Sort",
+          newest: "Newest first",
+          oldest: "Oldest first",
+        },
+        form: {
+          submit: "Post comment",
+        },
+        edit: {
+          header: "Edit comment",
+          submit: "Update",
+        },
+        delete_confirmation: "Delete this comment?",
+      },
       articles: {
         index: {
           header: "Articles",

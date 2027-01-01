@@ -1,2 +1,60 @@
 <% layout("../layouts/application", { header: it.article.title }) %>
 <%~ include("../mixins/article", { content: it.article.content }) %>
+
+<section class="mt-10">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <h2 class="text-2xl font-bold"><%= it.t('views.comments.header') %></h2>
+    <div class="flex items-center gap-3 text-sm">
+      <span class="text-gray-600"><%= it.t('views.comments.sort.label') %></span>
+      <a class="<%= it.sort === 'newest' ? 'font-semibold text-gray-900' : 'text-blue-600' %>" href="<%= it.route('article', { id: it.article.id }) %>"><%= it.t('views.comments.sort.newest') %></a>
+      <a class="<%= it.sort === 'oldest' ? 'font-semibold text-gray-900' : 'text-blue-600' %>" href="<%= it.route('article', { id: it.article.id }) %>?sort=oldest"><%= it.t('views.comments.sort.oldest') %></a>
+    </div>
+  </div>
+
+  <form class="mb-8" action="<%= it.route('articleComments', { id: it.article.id }) %><%= it.sortQuery %>" method="post">
+    <%~ include("../mixins/input", {
+      entity: it.comment,
+      propertyName: 'authorName',
+      label: it.t('views.comment.authorName.label'),
+      errors: it.errors,
+      type: 'text',
+    }) %>
+    <%~ include("../mixins/textarea", {
+      entity: it.comment,
+      propertyName: 'content',
+      label: it.t('views.comment.content.label'),
+      errors: it.errors,
+      placeholder: it.t('views.comment.content.placeholder'),
+      rows: 4,
+    }) %>
+    <%~ include("../mixins/submit", { value: it.t('views.comments.form.submit') }) %>
+  </form>
+
+  <% if (it.comments.length === 0) { %>
+  <p class="text-gray-600"><%= it.t('views.comments.empty') %></p>
+  <% } %>
+
+  <% it.comments.forEach((comment) => { %>
+  <article class="mb-6 border-b border-gray-200 pb-4">
+    <header class="mb-2 flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <span class="font-semibold"><%= comment.authorName %></span>
+        <span class="ml-2 text-sm text-gray-500"><%= it.formatDate(comment.createdAt) %></span>
+      </div>
+      <% if (comment.canEdit) { %>
+      <div class="flex items-center gap-4">
+        <a class="text-blue-600" href="<%= it.route('editArticleComment', { id: it.article.id, commentId: comment.id }) %><%= it.sortQuery %>"><%= it.t('layouts.actions.edit') %></a>
+        <%~ include("../mixins/buttonTo", {
+          action: it.route('deleteArticleComment', { id: it.article.id, commentId: comment.id }) + it.sortQuery,
+          method: 'delete',
+          value: it.t('layouts.actions.delete'),
+          class: 'cursor-pointer text-red-600',
+          onclick: `return confirm('${it.t('views.comments.delete_confirmation')}')`,
+        }) %>
+      </div>
+      <% } %>
+    </header>
+    <%~ include("../mixins/article", { content: comment.content }) %>
+  </article>
+  <% }) %>
+</section>

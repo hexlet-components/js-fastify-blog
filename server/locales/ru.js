@@ -46,6 +46,44 @@ export default {
           placeholder: "Введите содержимое статьи",
         },
       },
+      comment: {
+        create: {
+          success: "Комментарий добавлен",
+          error: "Не удалось добавить комментарий",
+        },
+        edit: {
+          success: "Комментарий обновлён",
+          error: "Не удалось обновить комментарий",
+        },
+        delete: {
+          success: "Комментарий удалён",
+          error: "Не удалось удалить комментарий",
+        },
+        authorName: {
+          label: "Имя",
+        },
+        content: {
+          label: "Комментарий",
+          placeholder: "Напишите комментарий",
+        },
+      },
+      comments: {
+        header: "Комментарии",
+        empty: "Комментариев пока нет",
+        sort: {
+          label: "Сортировка",
+          newest: "Новые сверху",
+          oldest: "Старые сверху",
+        },
+        form: {
+          submit: "Отправить",
+        },
+        edit: {
+          header: "Редактировать комментарий",
+          submit: "Обновить",
+        },
+        delete_confirmation: "Удалить комментарий?",
+      },
       articles: {
         index: {
           header: "Статьи",

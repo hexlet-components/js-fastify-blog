@@ -1,4 +1,4 @@
-import { integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { index, integer, pgTable, text, timestamp } from "drizzle-orm/pg-core";
 
 // Диалект один, PostgreSQL: локально его роль играет PGlite (тот же postgres,
 // собранный в WebAssembly), на деплое настоящий сервер. Раньше диалектов было
@@ -15,4 +15,23 @@ export const articles = pgTable("articles", {
   updatedAt: timestamp("updated_at", { mode: "string" }).notNull().defaultNow(),
 });
 
-export default { articles };
+// Автор комментария определяется сессией браузера, аккаунтов в приложении нет.
+// author_token — случайный токен из сессии: по нему сервер понимает, что
+// комментарий принадлежит этому читателю, и разрешает его править и удалять.
+// Наружу токен не выводится.
+export const comments = pgTable(
+  "comments",
+  {
+    id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
+    articleId: integer("article_id")
+      .notNull()
+      .references(() => articles.id, { onDelete: "cascade" }),
+    authorName: text("author_name").notNull(),
+    authorToken: text("author_token").notNull(),
+    content: text("content").notNull(),
+    createdAt: timestamp("created_at", { mode: "string" }).notNull().defaultNow(),
+  },
+  (table) => [index("comments_article_id_idx").on(table.articleId)],
+);
+
+export default { articles, comments };
